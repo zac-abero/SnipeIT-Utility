@@ -13,6 +13,10 @@ from tkinter import Tk, filedialog
 
 - maybe bake this into a microsoft edge extension? for browser integration, rather than desktop app gui
 
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+
 '''
 
 QA = True  # Set to True for QA environment, False for production
