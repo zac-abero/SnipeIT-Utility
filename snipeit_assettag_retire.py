@@ -37,7 +37,7 @@ headers = {
     "Accept": "application/json",
     "Content-Type": "application/json"
 }
- 
+
 def select_input_file():
     root = Tk()
     root.withdraw()
@@ -238,7 +238,7 @@ def main():
             if id:
                 checkin_result = checkin_by_id(id, session)
                 print(f"[{i}/{len(asset_tags)}] {tag} - Check-in result: {checkin_result[1]}")
-                
+
                 result = change_status_by_id(id, session, status_id=status_id, notes=notes, archived=archived)
                 results.append(result)
                 print(f"[{i}/{len(asset_tags)}] {tag} - {result[1]}")
