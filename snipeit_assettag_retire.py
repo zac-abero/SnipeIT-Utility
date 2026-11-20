@@ -24,8 +24,7 @@ SNIPEIT_URL = "your-snipeit-instance.com"
 API_TOKEN = "your-api-token-here" 
 
 realAPI_TOKEN = ""
-testAPI_TOKEN = ""
-
+testAPI_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiY2FiMDZlMzU1NWFhZTNhZDQ5ZTU0NjBlZDI0Yzc4ZTU0MzVjNWFhNTI1ZDcxNTE3YzQzNDU2NzhiODgyZTk5NDRhMjZhMGEzMWNjYzZjZTkiLCJpYXQiOjE3OTQ2MDIzOTUuMjkyOTMzLCJuYmYiOjE3OTQ2MDIzOTUuMjkyOTQsImV4cCI6MjQyNTc1NDM5NC45NTQ1MSwic3ViIjoiMzM3NTYiLCJzY29wZXMiOltdfQ.XYjJOtp89JeN0GT8aRgOPwlcC_bTIQIyrxPcJxvmX7WuSZo1VOdhnMH7WbpUiCm3wlz-JfdUxm9Y5H4fY_b33NGnj-mZ2WoVyXC5BK-b8rLurNJrlev3rrqPQ4ZJ4KPA-HuPpEiP9x9fCgTJMNlXAlCL79h-dON_W1hxUKSE6RHPkPmQycQ1UCQa9lVvGQSug6I53LihOT7tnVmHaCHJLp9KSp_WAF76b2z-q_KE9WevLMClNF_4SjMDxyBIwBNmTfNmh60Fn8zG9WABSQqIfPx4v4QONBQZcLPFNCF4ril9LAgmVnnt925WEmz6CicrUV6RCNyibWb1VXTvzcFZgK6LBP-chI6DkmnUTXVQ1kOfwx-_9YjoOmcO7N9PAJFVCBdejQNAmuUFLeXaEY7a1l3s0_AP5oXafWIH8kAZ74xvFD7Aw96kf6BZHSwr0MOa7aPqG0oinyC2erIJG42yT2BYjaSp95O5S7kxwW5Uu44b_zJ537M3XMoRyMYKI-E9GaRHh6oCbagFLPf8rRHvgqEG_g_-W7pzflajvANuBxnME_33vevcChKQvntZFYsnPhlsfUHDAcp8bMol6MmjuMan4lciKJyGomm1rkPWka5tUGWpXMld03I9qtMCvAjK6UEgpDA08gwL1oI3EDwCkXYan15UfpbcWcy7KIdeBtE"
 if QA:
     API_TOKEN = testAPI_TOKEN
     SNIPEIT_URL = "https://itlp-inventoryqa.int.colorado.edu"  # QA
@@ -151,6 +150,27 @@ def change_status_by_id(id, session, status_id="", notes="", archived=0):
         else:
             return [id, f"API Error ({response.status_code})"]
 
+def checkin_by_id(id, session): #review this code
+    url = f"{SNIPEIT_URL}/api/v1/hardware/{id}/checkin"
+
+    payload = {
+            "status_id": 19,  # Checked In"
+        }
+
+    try:
+        response = session.post(url, json=payload, headers=headers, timeout=15)
+    except requests.exceptions.Timeout:
+        return [id, "Timeout"]
+    except requests.exceptions.ConnectionError:
+        return [id, "Connection Error"]
+    except requests.exceptions.RequestException as e:
+        return [id, f"Request Error: {e}"]
+
+    if response.status_code == 200:
+        return [id, "Checked In"]
+    else:
+        return [id, f"API Error ({response.status_code})"]
+
 def fetch_serial(tag, session):
     url = f"{SNIPEIT_URL}/api/v1/hardware/bytag/{tag}"
     try:
@@ -216,6 +236,9 @@ def main():
         for i, tag in enumerate(asset_tags, start=1):
             id = get_id_from_asset_tag(tag, session)
             if id:
+                checkin_result = checkin_by_id(id, session)
+                print(f"[{i}/{len(asset_tags)}] {tag} - Check-in result: {checkin_result[1]}")
+                
                 result = change_status_by_id(id, session, status_id=status_id, notes=notes, archived=archived)
                 results.append(result)
                 print(f"[{i}/{len(asset_tags)}] {tag} - {result[1]}")
