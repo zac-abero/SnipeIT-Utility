@@ -6,10 +6,12 @@ from tkinter import Tk, filedialog
 
 ''' TODO: Build out GUI for selecting input/output files, status ID, notes, and archived option 
 
-- Move to Github
-- Split into multiple files
+- Move to Github (https://github.com/SnipeIT/SnipeIT-Utility)
+- Split into multiple files 
 - open up utility for other functionalities we may need
 - secure entry of api token and snipeit url
+
+SANITY CHECK (akin to Brett's sanity check module), 
 
 - maybe bake this into a microsoft edge extension? for browser integration, rather than desktop app gui
 

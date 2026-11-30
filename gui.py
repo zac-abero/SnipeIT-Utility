@@ -4,24 +4,25 @@ from PyQt6.QtWidgets import QApplication, QMainWindow
 import sys
 
 class MyWindow(QMainWindow):
+
 	
     def __init__(self):
         super(MyWindow,self).__init__()
         self.initUI()
 
     def button_clicked(self):
-        print("clicked")
+        print("retiring")
 
     def initUI(self):
         self.setGeometry(200, 200, 300, 300)
-        self.setWindowTitle("Tech With Tim")
+        self.setWindowTitle("SnipeIT Utility")
 
         self.label = QtWidgets.QLabel(self)
-        self.label.setText("my first label!")
-        self.label.move(50,50)
+        self.label.setText("Login")
+        self.label.move(30, 150)
 
         self.b1 = QtWidgets.QPushButton(self)
-        self.b1.setText("click me!")
+        self.b1.setText("Retire Assets")
         self.b1.clicked.connect(self.button_clicked)
 
 
