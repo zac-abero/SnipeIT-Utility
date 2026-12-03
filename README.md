@@ -11,3 +11,9 @@ if QA:
 else:
     API_TOKEN = realAPI_TOKEN
     SNIPEIT_URL = "https://itlp-inventory.int.colorado.edu"  # Production
+
+            # Configuration for retirement:
+
+        status_id = 3  # Retired
+        notes = "Retired via API by Zac Abero for #10995, ITLP/ECEE Surplus Property Disposal - Summer 2026 (Hardware refresh)"
+        archived = 1  # Set to True to archive the asset after retiring

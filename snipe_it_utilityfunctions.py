@@ -4,28 +4,11 @@ import requests
 import json
 from tkinter import Tk, filedialog
 
-''' TODO: Build out GUI for selecting input/output files, status ID, notes, and archived option 
-
-- open up utility for other functionalities we may need
-- secure entry of api token and snipeit url
-
-SANITY CHECK (akin to Brett's sanity check module), 
-
-- maybe bake this into a microsoft edge extension? for browser integration, rather than desktop app gui
-
-  git config --global user.email "you@example.com"
-  git config --global user.name "Your Name"
-
-'''
-realAPI_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiOTI4MzgzNWMwNTk5MGRkNWZjOWRhZDY1ODUxYzUxODI1NjZkMzMzMmY4MTUwNzZmMmE1OWZlNGE5MWU2MDRkMjdlOGFmOTE1NjMzYjUwODEiLCJpYXQiOjE3ODQ4MjMwODkuOTcyMjQ2LCJuYmYiOjE3ODQ4MjMwODkuOTcyMjUxLCJleHAiOjI0MTU5NzUwODkuNDg4MTg1LCJzdWIiOiIzMzc1NiIsInNjb3BlcyI6W119.mRSQH9Yq9qB-NWqqrtyQWwTyKZ-lOcbluFSZYU51It3WkrkoZtva1BOdbXFegc8t2uZzHMNkfMluczTQy4rj8Uook1wKofQjgRZdPTp6RPjvWBozBbcz1GoXdD1Dnp58fhvoPU7_oHTCgwvyU_LZXL-EA4RcjV8vd2_0c7qWcWlObnv7Yyo0I5aybO2GMXPfkrgRvuZxE6EwRkiMm3nwaigbnUaDdtmuFqEEdOkFVGnl2hu0p6dlg8nvip7ESHfrzS50sUHT_r-nC_pnXvfhMfZn0zc7MehC_-3mhsaspVfUiE1t86Jx6Jj3f3PkL3J0HTCEwJeMF5jume7sZNmf5j81r8awv6WB-rIksmT8K-PDdLGnXO7qzPhbOsIhDTiM2QkUSI99WGcn1qhEx0nFh8fX6UldTBOLybyFaYfPdPnsuAzEDMKtVQyfBjF5ovCssuRG176qypu7J7CqvebZ_PN3Cs4lAJLBjQDsjdNmwfOshCrjtczyWIsVYeK2n77vxqJO7jdoU57v8rIpOBAEVwId0FqBlkIor7NM1IWzAkN8IAFaNod93DvcL_WEDGJ0yZ_YdVzJh9XxMbQ1sU5UCNcjiCo1BZyXnEqfeNgAw7lPtcloI1BASyvpo1dSPtDX5w6ECkRjD0Wb_vepscSBhj3u0aO49f2FX8OtlCHaT7g"
-testAPI_TOKEN = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiY2FiMDZlMzU1NWFhZTNhZDQ5ZTU0NjBlZDI0Yzc4ZTU0MzVjNWFhNTI1ZDcxNTE3YzQzNDU2NzhiODgyZTk5NDRhMjZhMGEzMWNjYzZjZTkiLCJpYXQiOjE3OTQ2MDIzOTUuMjkyOTMzLCJuYmYiOjE3OTQ2MDIzOTUuMjkyOTQsImV4cCI6MjQyNTc1NDM5NC45NTQ1MSwic3ViIjoiMzM3NTYiLCJzY29wZXMiOltdfQ.XYjJOtp89JeN0GT8aRgOPwlcC_bTIQIyrxPcJxvmX7WuSZo1VOdhnMH7WbpUiCm3wlz-JfdUxm9Y5H4fY_b33NGnj-mZ2WoVyXC5BK-b8rLurNJrlev3rrqPQ4ZJ4KPA-HuPpEiP9x9fCgTJMNlXAlCL79h-dON_W1hxUKSE6RHPkPmQycQ1UCQa9lVvGQSug6I53LihOT7tnVmHaCHJLp9KSp_WAF76b2z-q_KE9WevLMClNF_4SjMDxyBIwBNmTfNmh60Fn8zG9WABSQqIfPx4v4QONBQZcLPFNCF4ril9LAgmVnnt925WEmz6CicrUV6RCNyibWb1VXTvzcFZgK6LBP-chI6DkmnUTXVQ1kOfwx-_9YjoOmcO7N9PAJFVCBdejQNAmuUFLeXaEY7a1l3s0_AP5oXafWIH8kAZ74xvFD7Aw96kf6BZHSwr0MOa7aPqG0oinyC2erIJG42yT2BYjaSp95O5S7kxwW5Uu44b_zJ537M3XMoRyMYKI-E9GaRHh6oCbagFLPf8rRHvgqEG_g_-W7pzflajvANuBxnME_33vevcChKQvntZFYsnPhlsfUHDAcp8bMol6MmjuMan4lciKJyGomm1rkPWka5tUGWpXMld03I9qtMCvAjK6UEgpDA08gwL1oI3EDwCkXYan15UfpbcWcy7KIdeBtE"
-
-
 class SnipeIT_API_Utility:
-    def __init__(self, snipeit_url, api_token, QA):
+    def __init__(self, snipeit_url, api_token):
         self.snipeit_url = snipeit_url
         self.api_token = api_token
-        self.QA = QA
+
         self.headers = {
             "Authorization": f"Bearer {self.api_token}",
             "Accept": "application/json",
@@ -235,21 +218,7 @@ class SnipeIT_API_Utility:
             print(f"Error writing output file: {e}")
             sys.exit(1)
 
-    def batch_retire_assets(self, status_id, notes, archived="1"):
-        
-        # Configuration for retirement:
-
-        status_id = 3  # Retired
-        notes = "Retired via API by Zac Abero for #10995, ITLP/ECEE Surplus Property Disposal - Summer 2026 (Hardware refresh)"
-        archived = 1  # Set to True to archive the asset after retiring
-
-
-        if "your-snipeit-instance.com" in SNIPEIT_URL or "your-api-token-here" in API_TOKEN:
-            print("Error: Set SNIPEIT_URL and API_TOKEN before running.")
-            sys.exit(1)
-    
-        input_csv = self.select_input_file()
-        output_csv = self.select_output_file()
+    def batch_retire_assets(self, status_id, notes, archived, input_csv=None, output_csv=None):
     
         asset_tags = self.read_asset_tags(input_csv)
         print(f"Processing {len(asset_tags)} asset tags...")
@@ -262,7 +231,7 @@ class SnipeIT_API_Utility:
                     checkin_result = self.checkin_by_id(id, session)
                     print(f"[{i}/{len(asset_tags)}] {tag} - Check-in result: {checkin_result[1]}")
 
-                    result = self.change_status_by_id(id, session, status_id=status_id, notes=notes, archived=archived)
+                    result = self.change_status_by_id(id, session, status_id, notes, archived)
                     results.append(result)
                     print(f"[{i}/{len(asset_tags)}] {tag} - {result[1]}")
                 results.append((tag, session))
@@ -271,7 +240,3 @@ class SnipeIT_API_Utility:
         self.write_results_to_csv(results, output_csv)
 
         print(f"Done! Results exported to {output_csv}")
-
-if __name__ == "__main__":
-    utility = SnipeIT_API_Utility(uhhbruh, awwbruh, QA=True)
-    utility.batch_retire_assets(status_id=3, notes="Retired via API by Zac Abero for #10995, ITLP/ECEE Surplus Property Disposal - Summer 2026 (Hardware refresh)", archived=1)
