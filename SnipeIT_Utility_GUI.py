@@ -1,6 +1,6 @@
 import sys
 import snipe_it_utilityfunctions
-from PyQt6.QtWidgets import QCheckBox, QFileDialog, QFormLayout, QLabel, QMainWindow, QApplication, QStackedLayout, QTextEdit, QVBoxLayout, QWidget, QPushButton, QLineEdit, QMessageBox
+from PyQt6.QtWidgets import QCheckBox, QFileDialog, QFormLayout, QLabel, QMainWindow, QApplication, QProgressBar, QStackedLayout, QTextEdit, QVBoxLayout, QWidget, QPushButton, QLineEdit, QMessageBox
 from PyQt6.QtGui import QFont, QIcon, QAction
 from PyQt6.QtCore import pyqtSlot, Qt
 
@@ -39,11 +39,6 @@ class App(QMainWindow):
         self.layout.addWidget(QLabel('API key:'))
         self.apikey = QLineEdit(self, echoMode=QLineEdit.EchoMode.Password)
         self.layout.addWidget(self.apikey)
-
-
-        self.layout.addWidget(QLabel('QA?'))
-        self.qa = QCheckBox(self, text='', checked=True)
-        self.layout.addWidget(self.qa)
 
         self.login_button = QPushButton('Login', self, clicked=self.login)
         self.layout.addWidget(self.login_button)
@@ -232,6 +227,10 @@ class RetireWindow(QMainWindow):
             # status id 3 = retired in snipeit, archived = 1 means the asset will be archived
             print(self.notes_input.toPlainText())
             self.snipeit.batch_retire_assets(status_id="3", notes=self.notes_input.toPlainText(), archived=1, input_csv=self.input_csv, output_csv=self.output_csv)
+
+            self.progress = ProgressBar(parent=self, title="Retiring Assets", text="Retiring assets, please wait...")
+            self.progress.show()
+
         else:
             print("User canceled retirement of assets.")
             return    
@@ -256,7 +255,7 @@ class CheckinWindow(QMainWindow):
         self.addAction(QAction('Quit', self, shortcut='Ctrl+Q', triggered=self.close))
         self.setWindowIcon(QIcon('assets/snipeit.jpg'))
 
-        
+
 
     def open_input_file(self):
 
@@ -277,7 +276,12 @@ class CheckinWindow(QMainWindow):
                 QMessageBox.critical(self, 'Error', 'Please select a valid CSV file.')
         return
 
-    
+class ProgressBar(QMessageBox):
+    def __init__(self, parent=None, title="Progress", text="Processing..."):
+        super().__init__(parent)
+        self.setWindowTitle(title)
+        self.setText(text)
+        self.setStandardButtons(QMessageBox.StandardButton.NoButton)
 
 class AreYouSureDialog(QMessageBox):
     def __init__(self, parent=None):
