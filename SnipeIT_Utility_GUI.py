@@ -228,8 +228,8 @@ class RetireWindow(QMainWindow):
             print(self.notes_input.toPlainText())
             self.snipeit.batch_retire_assets(status_id="3", notes=self.notes_input.toPlainText(), archived=1, input_csv=self.input_csv, output_csv=self.output_csv)
 
-            self.progress = ProgressBar(parent=self, title="Retiring Assets", text="Retiring assets, please wait...")
-            self.progress.show()
+            # self.progress = ProgressBar(parent=self, title="Retiring Assets", text="Retiring assets, please wait...")
+            # self.progress.show()
 
         else:
             print("User canceled retirement of assets.")

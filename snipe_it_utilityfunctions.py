@@ -218,12 +218,16 @@ class SnipeIT_API_Utility:
             print(f"Error writing output file: {e}")
             sys.exit(1)
 
+
+# TODO: bake in duplicate checking, key,v pair?
     def batch_retire_assets(self, status_id, notes, archived, input_csv=None, output_csv=None):
     
         asset_tags = self.read_asset_tags(input_csv)
         print(f"Processing {len(asset_tags)} asset tags...")
     
         results = []
+
+        # interesting issue to solve with duplicate checking on the asset tags, 
         with requests.Session() as session:
             for i, tag in enumerate(asset_tags, start=1):
                 id = self.get_id_from_asset_tag(tag, session)
